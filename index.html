@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenZ Foods | Premium Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        .page { display: none; min-height: 100vh; background: #fff; }
+        .page-active { display: block; animation: slideUp 0.3s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .marquee { background: #06C167; color: white; padding: 6px 0; font-size: 10px; font-weight: 800; overflow: hidden; position: fixed; top: 0; width: 100%; z-index: 2000; }
+        .marquee-content { display: inline-block; white-space: nowrap; animation: scroll 20s linear infinite; }
+        @keyframes scroll { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+    </style>
+</head>
+<body class="bg-white">
+
+    <div class="marquee">
+        <div class="marquee-content uppercase tracking-widest">
+            🚀 FASTEST DELIVERY IN AJARA • CASH ON DELIVERY (COD) AVAILABLE • FRESH FOOD GUARANTEED • OPEN 24/7
+        </div>
+    </div>
+
+    <header class="bg-white/90 backdrop-blur-md sticky top-[28px] z-[1000] px-5 py-4 flex justify-between items-center border-b">
+        <div class="flex items-center gap-4">
+            <i class="fas fa-bars-staggered text-xl" onclick="toggleMenu()"></i>
+            <span class="text-2xl font-black italic tracking-tighter" onclick="showPage('home-page')">GenZ<span class="text-[#06C167]">Foods</span></span>
+        </div>
+        <div class="relative" onclick="showPage('cart-page')">
+            <i class="fa-solid fa-bag-shopping text-2xl text-zinc-900"></i>
+            <span id="cart-badge" class="absolute -top-1 -right-1 bg-[#06C167] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+        </div>
+    </header>
+
+    <div id="sidebar" class="fixed inset-0 bg-black/40 z-[2500] hidden" onclick="toggleMenu()">
+        <div class="w-80 bg-white h-full p-8 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="text-3xl font-black mb-12 italic">Menu</div>
+            <nav class="space-y-8 font-extrabold text-lg text-zinc-800">
+                <div onclick="showPage('home-page')" class="flex items-center gap-4"><i class="fas fa-home text-[#06C167] w-6"></i> Home</div>
+                <div onclick="showPage('offers-page')" class="flex items-center gap-4"><i class="fas fa-percent text-orange-500 w-6"></i> Offers</div>
+                <div onclick="showPage('policy-page')" class="flex items-center gap-4"><i class="fas fa-shield-check text-blue-500 w-6"></i> Privacy Policy</div>
+            </nav>
+        </div>
+    </div>
+
+    <main class="max-w-md mx-auto min-h-screen">
+        
+        <div id="home-page" class="page page-active p-4 pb-32">
+            <div class="relative h-56 rounded-[2rem] overflow-hidden mb-8 shadow-xl">
+                <img src="https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=800" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 flex flex-col justify-end p-6 text-white">
+                    <h2 class="text-3xl font-black italic">Grab your favorite<br>meals now!</h2>
+                </div>
+            </div>
+
+            <h3 class="font-black text-xl mb-6 px-2 italic uppercase">Top Kitchens</h3>
+            <div class="flex gap-4 overflow-x-auto no-scrollbar pb-6 px-2">
+                <div class="shrink-0 w-64">
+                    <img src="https://images.pexels.com/photos/1581384/pexels-photo-1581384.jpeg?auto=compress&cs=tinysrgb&w=400" class="h-36 w-full rounded-2xl object-cover mb-2">
+                    <p class="font-black">Spice Hub Royale</p>
+                    <p class="text-[10px] text-gray-500 font-bold">⭐ 4.9 • FREE DELIVERY</p>
+                </div>
+                <div class="shrink-0 w-64">
+                    <img src="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=400" class="h-36 w-full rounded-2xl object-cover mb-2">
+                    <p class="font-black">The Burger Club</p>
+                    <p class="text-[10px] text-gray-500 font-bold">⭐ 4.7 • 15 MINS</p>
+                </div>
+                <div class="shrink-0 w-64">
+                    <img src="https://images.pexels.com/photos/2347311/pexels-photo-2347311.jpeg?auto=compress&cs=tinysrgb&w=400" class="h-36 w-full rounded-2xl object-cover mb-2">
+                    <p class="font-black">Dragon Chinese</p>
+                    <p class="text-[10px] text-gray-500 font-bold">⭐ 4.5 • FAST FOOD</p>
+                </div>
+                <div class="shrink-0 w-64">
+                    <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=400" class="h-36 w-full rounded-2xl object-cover mb-2">
+                    <p class="font-black">Veggie Paradise</p>
+                    <p class="text-[10px] text-gray-500 font-bold">⭐ 4.8 • PURE VEG</p>
+                </div>
+                <div class="shrink-0 w-64">
+                    <img src="https://images.pexels.com/photos/3655916/pexels-photo-3655916.jpeg?auto=compress&cs=tinysrgb&w=400" class="h-36 w-full rounded-2xl object-cover mb-2">
+                    <p class="font-black">Momo Palace</p>
+                    <p class="text-[10px] text-gray-500 font-bold">⭐ 4.6 • STEAMED</p>
+                </div>
+            </div>
+
+            <h3 class="font-black text-xl mb-6 px-2 italic uppercase">Categories</h3>
+            <div id="cat-grid" class="space-y-6 px-2"></div>
+        </div>
+
+        <div id="dishes-page" class="page pb-32">
+            <div class="sticky top-[80px] bg-white p-5 border-b flex items-center gap-4 z-50">
+                <i class="fas fa-arrow-left text-xl" onclick="showPage('home-page')"></i>
+                <h2 id="cat-title" class="font-black text-xl italic uppercase">Menu</h2>
+            </div>
+            <div id="dishes-list" class="p-4 space-y-4"></div>
+        </div>
+
+        <div id="cart-page" class="page p-6 pb-32">
+            <h2 class="text-3xl font-black italic mb-8">Your Bag</h2>
+            <div id="cart-items" class="space-y-4"></div>
+            <div id="cart-footer" class="mt-10 border-t pt-8">
+                <div class="flex justify-between font-black text-2xl mt-4"><span>Total Amount:</span><span id="total" class="text-[#06C167]">₹0</span></div>
+                <button onclick="showPage('checkout-page')" class="w-full bg-zinc-950 text-white py-5 rounded-2xl mt-8 font-black uppercase tracking-widest">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <div id="checkout-page" class="page p-6 pb-32">
+            <h2 class="text-2xl font-black italic mb-8">Checkout Details</h2>
+            <div class="space-y-4">
+                <input id="cust-name" type="text" placeholder="Enter Your Name" class="w-full p-4 bg-gray-100 rounded-xl outline-none font-bold">
+                <input id="cust-phone" type="tel" placeholder="WhatsApp Number" class="w-full p-4 bg-gray-100 rounded-xl outline-none font-bold">
+                <textarea id="cust-addr" placeholder="Full Delivery Address" class="w-full p-4 bg-gray-100 rounded-xl outline-none font-bold h-24"></textarea>
+                <div class="p-4 bg-gray-50 rounded-xl font-bold">
+                    <p class="text-xs text-gray-400 mb-2">PAYMENT MODE</p>
+                    <label class="mr-4"><input type="radio" name="ptype" value="COD" checked> COD</label>
+                    <label><input type="radio" name="ptype" value="UPI"> UPI</label>
+                </div>
+                <button onclick="sendOrder()" class="w-full bg-[#06C167] text-white py-5 rounded-xl font-black uppercase shadow-lg mt-4">Place Order Now</button>
+            </div>
+        </div>
+
+        <div id="offers-page" class="page p-6 text-center">
+            <h2 class="text-3xl font-black mb-8 italic">OFFERS</h2>
+            <div class="bg-orange-500 p-10 rounded-3xl text-white font-black italic">
+                <h3 class="text-4xl">50% OFF</h3>
+                <p>ON YOUR FIRST ORDER</p>
+            </div>
+        </div>
+
+        <div id="policy-page" class="page p-6">
+            <h2 class="text-2xl font-black mb-6 italic">Privacy Policy</h2>
+            <p class="text-sm font-bold text-gray-500">We only collect your data to deliver your food safely. We do not share your contact with anyone.</p>
+        </div>
+
+        <footer class="bg-zinc-950 text-white p-10 pb-40 rounded-t-[3rem]">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-black italic italic uppercase tracking-tighter">GenZ<span class="text-[#06C167]">Foods</span></h3>
+            </div>
+            <div class="space-y-4 text-xs font-bold text-gray-400">
+                <p>FAQ | SOCIALS | SUPPORT</p>
+                <div class="flex gap-4 text-2xl text-[#06C167] py-4">
+                    <i class="fab fa-whatsapp"></i><i class="fab fa-instagram"></i><i class="fab fa-facebook"></i>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <button class="bg-white/10 p-3 rounded-lg flex items-center gap-2"><i class="fab fa-google-play"></i> Play Store</button>
+                    <button class="bg-white/10 p-3 rounded-lg flex items-center gap-2"><i class="fab fa-apple"></i> App Store</button>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <nav class="fixed bottom-0 inset-x-0 bg-white/95 p-5 border-t rounded-t-3xl flex justify-around items-center z-[2000] shadow-2xl">
+        <div onclick="showPage('home-page')" class="flex flex-col items-center"><i class="fas fa-home text-[#06C167]"></i><span class="text-[10px] font-bold">Home</span></div>
+        <div onclick="showPage('offers-page')" class="flex flex-col items-center"><i class="fas fa-tag text-gray-300"></i><span class="text-[10px] font-bold">Offers</span></div>
+        <div onclick="showPage('cart-page')" class="flex flex-col items-center"><i class="fas fa-shopping-bag text-gray-300"></i><span class="text-[10px] font-bold">Bag</span></div>
+    </nav>
+
+    <script>
+        const categories = [
+            { name: "Biryani", img: "https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Dum Biryani", "Mutton Biryani", "Egg Biryani", "Veg Biryani", "Chicken Tikka Biryani", "Hyderabadi Biryani", "Kashmiri Pulao", "Paneer Biryani", "Handi Biryani", "Lucknowi Biryani"] },
+            { name: "Pizza", img: "https://images.pexels.com/photos/1166120/pexels-photo-1166120.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Margherita Pizza", "Farm House", "Peppy Paneer", "Veggie Paradise", "Double Cheese", "Chicken Pizza", "Mexican Wave", "Barbeque Pizza", "Corn Pizza", "Tandoori Pizza"] },
+            { name: "Burgers", img: "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Classic Veg", "Crispy Chicken", "Cheese Burger", "Aloo Tikki", "Paneer Burger", "Mexican Burger", "Zinger Burger", "Spicy Burger", "Mini Burger", "GenZ Special"] },
+            { name: "Momos", img: "https://images.pexels.com/photos/5409015/pexels-photo-5409015.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Steamed Momos", "Fried Momos", "Kurkure Momos", "Paneer Momos", "Chicken Momos", "Schezwan Momos", "Tandoori Momos", "Butter Momos", "Jini Momos", "Afghani Momos"] },
+            { name: "Chinese", img: "https://images.pexels.com/photos/2347311/pexels-photo-2347311.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Veg Noodles", "Hakka Noodles", "Chicken Rice", "Manchurian Dry", "Paneer Chilli", "Spring Roll", "Triple Rice", "Honey Potato", "Soup", "Szechuan Rice"] },
+            { name: "Desserts", img: "https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Choco Lava", "Gulab Jamun", "Ice Cream", "Brownie", "Pastry", "Fruit Salad", "Waffles", "Cheese Cake", "Donuts", "Mousse"] },
+            { name: "South Indian", img: "https://images.pexels.com/photos/5560700/pexels-photo-5560700.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Masala Dosa", "Plain Dosa", "Uttapam", "Idli Sambhar", "Vada", "Paper Dosa", "Rava Dosa", "Mysore Dosa", "Curd Rice", "Upma"] },
+            { name: "Thali", img: "https://images.pexels.com/photos/11912787/pexels-photo-11912787.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Veg Thali", "Chicken Thali", "Maharaja Thali", "Mini Thali", "Egg Thali", "South Thali", "Jain Thali", "Special Thali", "Rice Plate", "Executive Thali"] },
+            { name: "Drinks", img: "https://images.pexels.com/photos/110472/pexels-photo-110472.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Cold Coffee", "Mango Lassi", "Mojito", "Lime Soda", "Milkshake", "Oreo Shake", "Tea", "Iced Tea", "Juice", "Chocolate Drink"] },
+            { name: "Street Food", img: "https://images.pexels.com/photos/4414842/pexels-photo-4414842.jpeg?auto=compress&cs=tinysrgb&w=600", dishes: ["Vada Pav", "Pav Bhaji", "Misal Pav", "Pani Puri", "Bhel Puri", "Samosa", "Sev Puri", "Dahi Wada", "Kachori", "Chat"] }
+        ];
+
+        let cart = [];
+
+        function renderCategories() {
+            const grid = document.getElementById('cat-grid');
+            categories.forEach(cat => {
+                grid.innerHTML += `
+                    <div class="relative h-60 rounded-[2rem] overflow-hidden shadow-lg" onclick="openMenu('${cat.name}')">
+                        <img src="${cat.img}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 flex flex-col justify-end p-8 text-white">
+                            <h4 class="text-3xl font-black italic italic">${cat.name}</h4>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function openMenu(name) {
+            const cat = categories.find(c => c.name === name);
+            document.getElementById('cat-title').innerText = name;
+            const list = document.getElementById('dishes-list');
+            list.innerHTML = '';
+            cat.dishes.forEach((dish, i) => {
+                const price = 100 + (i * 10);
+                list.innerHTML += `
+                    <div class="flex gap-4 items-center bg-gray-50 p-4 rounded-2xl border">
+                        <img src="${cat.img}" class="w-16 h-16 rounded-xl object-cover">
+                        <div class="flex-1">
+                            <p class="font-black text-sm">${dish}</p>
+                            <p class="font-bold text-[#06C167]">₹${price}</p>
+                        </div>
+                        <button onclick="addToCart('${dish}', ${price})" class="bg-[#06C167] text-white px-4 py-2 rounded-lg font-bold text-xs">ADD</button>
+                    </div>`;
+            });
+            showPage('dishes-page');
+        }
+
+        function addToCart(name, price) {
+            let item = cart.find(i => i.name === name);
+            if(item) item.qty++;
+            else cart.push({ name, price, qty: 1 });
+            updateCart();
+            alert("Added!");
+        }
+
+        function updateCart() {
+            document.getElementById('cart-badge').innerText = cart.reduce((a,b) => a + b.qty, 0);
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, i) => {
+                total += (item.price * item.qty);
+                container.innerHTML += `
+                    <div class="flex justify-between items-center bg-gray-50 p-4 rounded-xl border">
+                        <div class="font-black text-xs uppercase">${item.name} (x${item.qty})</div>
+                        <div class="font-bold text-[#06C167]">₹${item.price * item.qty}</div>
+                        <button onclick="removeItem(${i})" class="text-red-500 font-black">X</button>
+                    </div>`;
+            });
+            document.getElementById('total').innerText = '₹' + total;
+        }
+
+        function removeItem(i) { cart.splice(i,1); updateCart(); }
+
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('page-active'));
+            document.getElementById(id).classList.add('page-active');
+            window.scrollTo(0,0);
+        }
+
+        function toggleMenu() { document.getElementById('sidebar').classList.toggle('hidden'); }
+
+        function sendOrder() {
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const addr = document.getElementById('cust-addr').value;
+            const pay = document.querySelector('input[name="ptype"]:checked').value;
+            
+            if(!name || !addr) return alert("Fill details!");
+
+            let itemsTxt = cart.map(i => `✅ ${i.name} (x${i.qty}) - ₹${i.price*i.qty}`).join('%0A');
+            let totalAmt = cart.reduce((a,b) => a + (b.price*b.qty), 0);
+
+            // CUSTOMER KA NAME AUR TOTAL AMOUNT SAB RECEIPT MEIN HAI
+            let msg = `*ORDER RECEIVED - GenZ Foods*%0A%0A*Customer:* ${name}%0A*Contact:* ${phone}%0A*Address:* ${addr}%0A%0A*ORDER ITEMS:*%0A${itemsTxt}%0A%0A*Total Bill Amount:* ₹${totalAmt}%0A*Payment:* ${pay}%0A%0A_Order tracking will be sent soon!_`;
+            
+            window.open(`https://wa.me/7385009275?text=${msg}`);
+        }
+
+        renderCategories();
+    </script>
+</body>
+</html>
+
